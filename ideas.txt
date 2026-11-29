@@ -23,9 +23,11 @@ Having some sort of dangerous person / entity is kinda needed, though I'm not su
 
 There should definitely be a demo where you explore a few rooms and see a few creepy things. Probably the you should encounter a doll that turns its head to you when you're not looking, then later there's another doll that when you walk up to it, it moves it head to face you and the demo ends?
 
-Because attics alone would probably become boring after a while, there would probably need to be more than just that. The rooms you go through don't strictly have to be attics, but they do have to all be places that are almost always out of sight (such as passages inside walls).
+Because attics alone would probably become boring after a while, there would probably need to be more than just that. The rooms you go through don't strictly have to be attics, but they do have to all be places that are almost always out of sight (such as passages inside walls). There also needs to always be a reason for why the players continues playing, and I think that reason should be simple curiosity for what's next. That will be hard to accomplish though and will require a lot of care and effort.
 
-I think the game should progress linearly, where you constantly progress from one small set of rooms to another small set of rooms, with something preventing you from continuing to each new area and probably something preventing you from backtracking. I don't know how that will be done though, and ideas will need to be made on the fly.
+I think the game should progress linearly, where you constantly progress from one small set of rooms to another small set of rooms, with something preventing you from continuing to each new area and probably something preventing you from backtracking. I don't know how that will be done though, and ideas will need to be made on the fly. One reason this is kinda needed is to prevent players from thinking that the key to progressing is something that was left behind in a previous room.
+
+One idea for how to prevent going to previous rooms is to have doors close and lock behind you. I don't really like this idea though because it explicitly shows a supernatural element (doors closing on their own) in a way that just isn't very interesting, which softens the impact of seeing supernatural events. Having it happen only a few times might be okay though? Probably only later in the game?
 
 I really like the idea of having the very very start of the game (first launch) ask the player to adjust the brightness and audio levels. Also it should probably use wording that indicates that the player can choose to have the game more bright or more dark (same with audio) depending on preference, such as "adjust the brightness until this object is very dark". Also these screens for setting the brightness and audio would be revisitable in the settings.
 
@@ -51,6 +53,13 @@ Inspirations from other games:
 - off-putting nature of exploring old houses in dreams
 - graphics of Layers of Fear
 - exploration of INFRA
+
+Possible inspirations:
+- really old electronics were basically just pieces of furniture with electronics inside (e.g. first televisions / large radios)
+  - https://www.youtube.com/watch?v=5plIZoAW7BY
+  - https://www.youtube.com/watch?v=BbjRCI2Nnos&list=PLRaJKXLUT-P7Yb1qNaSzDwbOLhq8bPRJ_
+    - https://youtu.be/BbjRCI2Nnos (should find the moment where it shows it playing music badly)
+- efficiency of this guy: https://www.youtube.com/watch?v=Oatl69iaS80
 
 Vibes to focus on:
 - old wood that has been sealed away for years

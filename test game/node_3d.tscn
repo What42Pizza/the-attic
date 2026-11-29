@@ -1,0 +1,141 @@
+[gd_scene format=3 uid="uid://fttkyiyneuws"]
+
+[ext_resource type="Script" uid="uid://c3v4lkp6em7tp" path="res://character_body_3d.gd" id="1_a202f"]
+
+[sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_noarx"]
+sky_horizon_color = Color(0.66224277, 0.6717428, 0.6867428, 1)
+ground_horizon_color = Color(0.66224277, 0.6717428, 0.6867428, 1)
+
+[sub_resource type="Sky" id="Sky_a0tk4"]
+sky_material = SubResource("ProceduralSkyMaterial_noarx")
+
+[sub_resource type="Environment" id="Environment_r3fl7"]
+background_mode = 2
+sky = SubResource("Sky_a0tk4")
+glow_enabled = true
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_0lvd4"]
+size = Vector3(100, 0.1, 100)
+
+[sub_resource type="PlaneMesh" id="PlaneMesh_6q2b8"]
+
+[sub_resource type="CapsuleMesh" id="CapsuleMesh_0lvd4"]
+radius = 0.3
+height = 1.5
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_a202f"]
+radius = 0.3
+height = 1.5
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_noarx"]
+size = Vector3(5, 2.6, 0.1)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_a202f"]
+albedo_color = Color(0.8217568, 0.38334724, 0.065920316, 1)
+
+[sub_resource type="PlaneMesh" id="PlaneMesh_0lvd4"]
+material = SubResource("StandardMaterial3D_a202f")
+size = Vector2(1, 1)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_a0tk4"]
+size = Vector3(5, 2.5, 0.1)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_r3fl7"]
+size = Vector3(5, 2.6, 0.1)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_a202f"]
+size = Vector3(0.8, 2, 0.1)
+
+[sub_resource type="BoxMesh" id="BoxMesh_noarx"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_wc5p8"]
+size = Vector3(0.8, 0.6, 0.1)
+
+[node name="Node3D" type="Node3D" unique_id=134424644]
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="." unique_id=93549530]
+transform = Transform3D(-0.8660254, -0.43301278, 0.25, 0, 0.49999997, 0.86602545, -0.50000006, 0.75, -0.43301266, 0, 0, 0)
+shadow_enabled = true
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=541476534]
+environment = SubResource("Environment_r3fl7")
+
+[node name="Ground" type="StaticBody3D" parent="." unique_id=1591987520]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Ground" unique_id=624351968]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.05, 0)
+shape = SubResource("BoxShape3D_0lvd4")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Ground" unique_id=1086387995]
+transform = Transform3D(50, 0, 0, 0, 1, 0, 0, 0, 50, 0, 0, 0)
+mesh = SubResource("PlaneMesh_6q2b8")
+
+[node name="CharacterBody3D" type="CharacterBody3D" parent="." unique_id=1579872026]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.3, 0.725, -1.65)
+script = ExtResource("1_a202f")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="CharacterBody3D" unique_id=292265881]
+mesh = SubResource("CapsuleMesh_0lvd4")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="CharacterBody3D" unique_id=720797842]
+shape = SubResource("CapsuleShape3D_a202f")
+
+[node name="Head" type="Node3D" parent="CharacterBody3D" unique_id=263221721]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.41, 0)
+
+[node name="Camera3D" type="Camera3D" parent="CharacterBody3D/Head" unique_id=1595192840]
+
+[node name="Wall1" type="StaticBody3D" parent="." unique_id=996525392]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.15, 1.3, -2.55)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Wall1" unique_id=1661232059]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -0.05)
+shape = SubResource("BoxShape3D_noarx")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Wall1" unique_id=1895406688]
+transform = Transform3D(5, 0, 0, 0, -4.371139e-08, -2.6, 0, 1, -1.13649605e-07, 0, 0, 0)
+mesh = SubResource("PlaneMesh_0lvd4")
+
+[node name="Desk Thing" type="StaticBody3D" parent="." unique_id=157777403]
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, 1, 0, -1, -4.371139e-08, 0.719, 0.76, -5.108)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Desk Thing" unique_id=312325254]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -0.05)
+shape = SubResource("BoxShape3D_a0tk4")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Desk Thing" unique_id=1266777404]
+transform = Transform3D(5, 0, 0, 0, -4.371139e-08, -2.5, 0, 1, -1.09278474e-07, 0, 0, 0)
+mesh = SubResource("PlaneMesh_0lvd4")
+
+[node name="Wall2" type="StaticBody3D" parent="." unique_id=874121675]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.65, 1.3, -2.55)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Wall2" unique_id=1423285790]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -0.05)
+shape = SubResource("BoxShape3D_r3fl7")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Wall2" unique_id=1471402129]
+transform = Transform3D(5, 0, 0, 0, -4.371139e-08, -2.6, 0, 1, -1.13649605e-07, 0, 0, 0)
+mesh = SubResource("PlaneMesh_0lvd4")
+
+[node name="Door" type="StaticBody3D" parent="." unique_id=91201886]
+transform = Transform3D(0.49999997, 0, -0.8660253, 0, 1, 0, 0.8660253, 0, 0.49999997, 0.525, 1, -2.175)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Door" unique_id=825136777]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -0.05)
+shape = SubResource("BoxShape3D_a202f")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Door" unique_id=842996766]
+transform = Transform3D(0.8, 0, 0, 0, 2, 0, 0, 0, 0.1, 0, 0, -0.05)
+mesh = SubResource("BoxMesh_noarx")
+
+[node name="Wall3" type="StaticBody3D" parent="." unique_id=836669284]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.75, 2.2999997, -2.5500002)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Wall3" unique_id=289621561]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -0.05)
+shape = SubResource("BoxShape3D_wc5p8")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Wall3" unique_id=357678727]
+transform = Transform3D(0.8, 0, 0, 0, -4.371139e-08, -0.6, 0, 1, -2.6226834e-08, 0, 0, 0)
+mesh = SubResource("PlaneMesh_0lvd4")
