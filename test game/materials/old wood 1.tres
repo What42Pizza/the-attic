@@ -8,4 +8,3 @@ albedo_color = Color(0.87, 0.81577, 0.7743, 1)
 albedo_texture = ExtResource("1_xp1w7")
 normal_enabled = true
 normal_texture = ExtResource("2_f2yv5")
-uv1_scale = Vector3(4, 1, 1)
