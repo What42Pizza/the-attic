@@ -1,0 +1,5 @@
+textures:
+- https://ambientcg.com
+- https://polyhaven.com/textures
+- https://www.cgbookcase.com
+- https://www.sharetextures.com

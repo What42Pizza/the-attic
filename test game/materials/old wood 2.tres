@@ -1,0 +1,13 @@
+[gd_resource type="StandardMaterial3D" format=3 uid="uid://ckw4tlkbcoo5i"]
+
+[ext_resource type="Texture2D" uid="uid://djb4ir5iu7fwn" path="res://materials/old wood 2 Color.png" id="1_kroxd"]
+[ext_resource type="Texture2D" uid="uid://div1eaclpvqhk" path="res://materials/old wood 2 NormalGL.png" id="2_iptxp"]
+
+[resource]
+albedo_color = Color(0.96, 0.91679996, 0.816, 1)
+albedo_texture = ExtResource("1_kroxd")
+normal_enabled = true
+normal_texture = ExtResource("2_iptxp")
+uv1_offset = Vector3(0, 0.3, 0)
+uv1_triplanar = true
+uv1_world_triplanar = true

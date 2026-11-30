@@ -1,0 +1,14 @@
+[gd_resource type="StandardMaterial3D" format=3 uid="uid://dc4o3paeb0het"]
+
+[ext_resource type="Texture2D" uid="uid://dh0lduv0d2g26" path="res://materials/wallpaper 2 diffuse.jpg" id="1_mhttr"]
+[ext_resource type="Texture2D" uid="uid://dlslautmj8wpg" path="res://materials/wallpaper 2 normal.jpg" id="2_qf0rt"]
+
+[resource]
+albedo_color = Color(0.78, 0.63803995, 0.3744, 1)
+albedo_texture = ExtResource("1_mhttr")
+roughness = 0.7
+normal_enabled = true
+normal_texture = ExtResource("2_qf0rt")
+uv1_scale = Vector3(1.4, 1.4, 1.4)
+uv1_triplanar = true
+uv1_world_triplanar = true

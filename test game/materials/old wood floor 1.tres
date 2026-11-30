@@ -1,0 +1,19 @@
+[gd_resource type="StandardMaterial3D" format=3 uid="uid://cjmc6ip3fk7jr"]
+
+[ext_resource type="Texture2D" uid="uid://cijfmdnqsqh4y" path="res://materials/old wood floor 1 Color.png" id="1_2mmjy"]
+[ext_resource type="Texture2D" uid="uid://dco2qlr6dkw5c" path="res://materials/old wood floor 1 Displacement.png" id="2_l8ic6"]
+[ext_resource type="Texture2D" uid="uid://bthlwr3jjxnlf" path="res://materials/old wood floor 1 NormalGL.png" id="3_npg43"]
+
+[resource]
+albedo_texture = ExtResource("1_2mmjy")
+metallic_specular = 0.24
+roughness = 0.5
+normal_enabled = true
+normal_texture = ExtResource("3_npg43")
+heightmap_enabled = true
+heightmap_scale = 3.0
+heightmap_deep_parallax = true
+heightmap_min_layers = 8
+heightmap_max_layers = 16
+heightmap_texture = ExtResource("2_l8ic6")
+uv1_scale = Vector3(64, 64, 64)

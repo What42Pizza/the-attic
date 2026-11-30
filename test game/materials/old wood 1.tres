@@ -1,0 +1,11 @@
+[gd_resource type="StandardMaterial3D" format=3 uid="uid://c70csjupv6t0d"]
+
+[ext_resource type="Texture2D" uid="uid://c321abhla34k8" path="res://materials/old wood 1 Color.png" id="1_xp1w7"]
+[ext_resource type="Texture2D" uid="uid://butrwxwm8psy3" path="res://materials/old wood 1 NormalGL.png" id="2_f2yv5"]
+
+[resource]
+albedo_color = Color(0.87, 0.81577, 0.7743, 1)
+albedo_texture = ExtResource("1_xp1w7")
+normal_enabled = true
+normal_texture = ExtResource("2_f2yv5")
+uv1_scale = Vector3(4, 1, 1)
