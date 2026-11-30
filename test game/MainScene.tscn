@@ -1,13 +1,15 @@
 [gd_scene format=3 uid="uid://fttkyiyneuws"]
 
-[ext_resource type="Script" uid="uid://c3v4lkp6em7tp" path="res://character_body_3d.gd" id="1_a202f"]
-[ext_resource type="Material" uid="uid://cjmc6ip3fk7jr" path="res://materials/old wood floor 1.tres" id="1_jka67"]
-[ext_resource type="Material" uid="uid://c70csjupv6t0d" path="res://materials/old wood 1.tres" id="3_a0tk4"]
-[ext_resource type="Material" uid="uid://ckw4tlkbcoo5i" path="res://materials/old wood 2.tres" id="3_i5arm"]
-[ext_resource type="Material" uid="uid://dc4o3paeb0het" path="res://materials/wallpaper 2.tres" id="3_jka67"]
-[ext_resource type="Material" uid="uid://bpmjs5b85t18e" path="res://materials/wallpaper 1.tres" id="4_i5arm"]
-[ext_resource type="Texture2D" uid="uid://c321abhla34k8" path="res://materials/old wood 1 Color.png" id="6_jsk3o"]
-[ext_resource type="Texture2D" uid="uid://butrwxwm8psy3" path="res://materials/old wood 1 NormalGL.png" id="7_4arys"]
+[ext_resource type="Material" uid="uid://cjmc6ip3fk7jr" path="res://materials/old wood floor 1.tres" id="1_torvr"]
+[ext_resource type="Script" uid="uid://c3v4lkp6em7tp" path="res://character_body_3d.gd" id="2_8xkvn"]
+[ext_resource type="Material" uid="uid://ckw4tlkbcoo5i" path="res://materials/old wood 2.tres" id="3_p5x2j"]
+[ext_resource type="Material" uid="uid://dc4o3paeb0het" path="res://materials/wallpaper 2.tres" id="4_yvb8b"]
+[ext_resource type="Material" uid="uid://bpmjs5b85t18e" path="res://materials/wallpaper 1.tres" id="5_3hf6u"]
+[ext_resource type="Texture2D" uid="uid://c321abhla34k8" path="res://materials/old wood 1 Color.png" id="6_4mcbk"]
+[ext_resource type="Texture2D" uid="uid://butrwxwm8psy3" path="res://materials/old wood 1 NormalGL.png" id="7_mctxq"]
+[ext_resource type="Script" uid="uid://qd313whmjvo7" path="res://door.gd" id="8_nm5af"]
+[ext_resource type="Material" uid="uid://c70csjupv6t0d" path="res://materials/old wood 1.tres" id="9_x0cd2"]
+[ext_resource type="Texture2D" uid="uid://ckelq6usitvgg" path="res://textures/crosshair.png" id="10_8xkvn"]
 
 [sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_noarx"]
 sky_horizon_color = Color(0.66224277, 0.6717428, 0.6867428, 1)
@@ -38,7 +40,7 @@ adjustment_saturation = 0.9
 size = Vector3(100, 0.1, 100)
 
 [sub_resource type="PlaneMesh" id="PlaneMesh_6q2b8"]
-material = ExtResource("1_jka67")
+material = ExtResource("1_torvr")
 size = Vector2(1, 1)
 
 [sub_resource type="CapsuleMesh" id="CapsuleMesh_0lvd4"]
@@ -53,14 +55,14 @@ height = 1.5
 size = Vector3(5, 2.6, 0.1)
 
 [sub_resource type="BoxMesh" id="BoxMesh_0lvd4"]
-material = ExtResource("3_i5arm")
+material = ExtResource("3_p5x2j")
 
 [sub_resource type="PlaneMesh" id="PlaneMesh_wc5p8"]
-material = ExtResource("3_jka67")
+material = ExtResource("4_yvb8b")
 size = Vector2(1, 1)
 
 [sub_resource type="PlaneMesh" id="PlaneMesh_0lvd4"]
-material = ExtResource("4_i5arm")
+material = ExtResource("5_3hf6u")
 size = Vector2(1, 1)
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_a0tk4"]
@@ -70,13 +72,13 @@ size = Vector3(5, 2.5, 0.1)
 size = Vector3(5, 2.6, 0.1)
 
 [sub_resource type="BoxMesh" id="BoxMesh_wc5p8"]
-material = ExtResource("3_i5arm")
+material = ExtResource("3_p5x2j")
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_6iypd"]
 albedo_color = Color(0.87, 0.81577, 0.7743, 1)
-albedo_texture = ExtResource("6_jsk3o")
+albedo_texture = ExtResource("6_4mcbk")
 normal_enabled = true
-normal_texture = ExtResource("7_4arys")
+normal_texture = ExtResource("7_mctxq")
 uv1_scale = Vector3(1, 0.1, 1)
 
 [sub_resource type="BoxMesh" id="BoxMesh_tereu"]
@@ -89,22 +91,22 @@ size = Vector3(0.8, 0.6, 0.1)
 size = Vector3(0.8, 2, 0.08)
 
 [sub_resource type="BoxMesh" id="BoxMesh_noarx"]
-material = ExtResource("3_a0tk4")
+material = ExtResource("9_x0cd2")
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_jsk3o"]
 albedo_color = Color(0.87, 0.81577, 0.7743, 1)
-albedo_texture = ExtResource("6_jsk3o")
+albedo_texture = ExtResource("6_4mcbk")
 normal_enabled = true
-normal_texture = ExtResource("7_4arys")
+normal_texture = ExtResource("7_mctxq")
 uv1_scale = Vector3(0.5, 0.1, 1)
 
 [sub_resource type="BoxMesh" id="BoxMesh_4arys"]
 material = SubResource("StandardMaterial3D_jsk3o")
 
 [sub_resource type="BoxMesh" id="BoxMesh_jsk3o"]
-material = ExtResource("3_i5arm")
+material = ExtResource("3_p5x2j")
 
-[node name="Node3D" type="Node3D" unique_id=134424644]
+[node name="MainScene" type="Node3D" unique_id=134424644]
 
 [node name="DirectionalLight3D" type="DirectionalLight3D" parent="." unique_id=93549530]
 transform = Transform3D(-0.8660254, -0.43301278, 0.25, 0, 0.49999997, 0.86602545, -0.50000006, 0.75, -0.43301266, 0, 0, 0)
@@ -126,8 +128,8 @@ transform = Transform3D(100, 0, 0, 0, 1, 0, 0, 0, 100, 0, 0, 0)
 mesh = SubResource("PlaneMesh_6q2b8")
 
 [node name="CharacterBody3D" type="CharacterBody3D" parent="." unique_id=1579872026]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.425, 0.725, -1.65)
-script = ExtResource("1_a202f")
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.0250001, 0.725, -1.65)
+script = ExtResource("2_8xkvn")
 
 [node name="MeshInstance3D" type="MeshInstance3D" parent="CharacterBody3D" unique_id=292265881]
 mesh = SubResource("CapsuleMesh_0lvd4")
@@ -212,14 +214,16 @@ transform = Transform3D(0.8, 0, 0, 0, -4.371139e-08, -0.6, 0, 1, -2.6226834e-08,
 mesh = SubResource("PlaneMesh_0lvd4")
 
 [node name="Door" type="StaticBody3D" parent="Door Section" unique_id=1080194435]
+transform = Transform3D(0.9396921, 0, 0.34201992, 0, 1, 0, -0.34201992, 0, 0.9396921, 0.39999998, 0, 0)
+script = ExtResource("8_nm5af")
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Door Section/Door" unique_id=1376574541]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -0.05)
+transform = Transform3D(0.99999994, 0, 0, 0, 1, 0, 0, 0, 0.99999994, -0.37500006, 0, -0.049999952)
 visible = false
 shape = SubResource("BoxShape3D_a202f")
 
 [node name="MeshInstance3D" type="MeshInstance3D" parent="Door Section/Door" unique_id=264752229]
-transform = Transform3D(-8.742278e-08, -0.8, 0, 2, -3.4969112e-08, 0, 0, 0, 0.08, 0, 0, -0.05)
+transform = Transform3D(-8.742276e-08, -0.7999999, 0, 2, -3.4969112e-08, 0, 0, 0, 0.07999999, -0.40000004, 0, -0.049999952)
 mesh = SubResource("BoxMesh_noarx")
 
 [node name="Frame 2" type="MeshInstance3D" parent="Door Section" unique_id=1953871750]
@@ -249,3 +253,21 @@ mesh = SubResource("PlaneMesh_wc5p8")
 [node name="Upper Section" type="MeshInstance3D" parent="Wall Section C" unique_id=41886211]
 transform = Transform3D(5, 0, 0, 0, -4.371139e-08, -1.6, 0, 1, -6.9938224e-08, 0, 0.5, 0)
 mesh = SubResource("PlaneMesh_0lvd4")
+
+[node name="UI" type="CanvasLayer" parent="." unique_id=1462236085]
+
+[node name="Control" type="Control" parent="UI" unique_id=234694714]
+layout_mode = 3
+anchors_preset = 0
+offset_right = 1152.0
+offset_bottom = 648.0
+mouse_filter = 2
+
+[node name="Corsshair" type="TextureRect" parent="UI/Control" unique_id=247474602]
+layout_mode = 0
+offset_left = 574.0
+offset_top = 322.0
+offset_right = 578.0
+offset_bottom = 326.0
+texture = ExtResource("10_8xkvn")
+expand_mode = 1
