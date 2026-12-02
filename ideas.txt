@@ -27,7 +27,7 @@ One idea for how to prevent going to previous rooms is to have doors close and l
 
 I really like the idea of having the very very start of the game (first launch) ask the player to adjust the brightness and audio levels. Also it should probably use wording that indicates that the player can choose to have the game more bright or more dark (same with audio) depending on preference, such as "adjust the brightness until this object is very dark". Also these screens for setting the brightness and audio would be revisitable in the settings.
 
-Having some sort of dangerous person / entity is kinda needed, though I'm not sure how to do this without being generic. Maybe the cult was into necromancy? Or having life-sized dolls come to life would be a good balance of new and effectively scary. Maybe the dolls can barely move, kinda like how objects in ghost videos barely move, but still enough to move towards you. The frequency of these encounters should probably be none at the beginning and slowly become more and more frequent as the game goes on. For example, after a while, you find a doll that always turns it head to face you whenever you're not looking. Then a bit later, you find a doll with a constantly twitching head. I think it would also be best if the dolls can only sometimes attack the player.
+Having some sort of dangerous person / entity is kinda needed, though I'm not sure how to do this without being generic. Maybe the cult was into necromancy? Or having life-sized dolls come to life would be a good balance of new and effectively scary. Maybe the dolls can barely move, kinda like how objects in ghost videos barely move, but still enough to move towards you. The frequency of these encounters should probably be none at the beginning and slowly become more and more frequent as the game goes on. For example, after a while, you find a doll that always turns it head to face you whenever you're not looking. Then a bit later, you find a doll with a constantly twitching head. Also having facial expressions that sometimes change is a good idea. I think it would also be best if the dolls can only sometimes attack the player.
 
 There should definitely be a demo where you explore a few rooms and see a few creepy things. Probably the you should encounter a doll that turns its head to you when you're not looking, then later there's another doll that when you walk up to it, it moves it head to face you and the demo ends?
 
@@ -46,9 +46,9 @@ Another high-risk / high-reward detail is uncertainty. Again, if done well it ca
 
 One thing that can easily annoy me is when you aren't sure what the tone / realistic-ness is supposed to be. I'm not saying that the tone should be completely homogenous, but it should be clear what the tone is and it should be obvious when the tone is meant to change.
 
-On-screen menus should be avoided wherever possible. In fact, it's probably best to not even have an inventory system, and only allow players to carry one or two item at a time, one item per hand. Also I like the idea of closing your eyes being the transition to a pause menu. Also, probably left click should be pick up / use item, right click is use item / hand, and those (plus the mouse and wasd) are the only controls?
+On-screen menus should be avoided wherever possible. In fact, it's probably best to not even have an inventory system, and only allow players to carry one or two item at a time, one item per hand. Also I like the idea of closing your eyes being the transition to a pause menu. Also, probably left click should be pick up / use item, right click is use item / hand, and those (plus the mouse and wasd) are the only controls? Also pushing objects with right click could be a good mechanic to use, though it would need a good hidden tutorial for more advanced controls like that. Also the cursor should change to indicate what you can currently do? (e.g. the cursor should change to maybe just an image of what item you're holding if you can use that item with whatever you're looking at)
 
-I want the graphics to be as realistic as possible, but trying too hard to be photorealistic (going further than our skills allow) wouldn't be good, so we (whoever ends up working on this) should aim for as realistic as our current skills can do well. I don't want to go with retro/low-poly graphics, but there will probably be ways in which the graphics need to be modest. Maybe aim for graphics similar to Layers of Fear?
+I want the graphics to be as realistic as possible, but trying too hard to be photorealistic (going further than our skills allow) wouldn't be good, so we (whoever ends up working on this) should aim for as realistic as our current skills can do well. I don't want to go with retro/low-poly graphics, but there will probably be ways in which the graphics need to be modest. Maybe aim for graphics similar to Layers of Fear? Maybe what's important is that it doesn't look like a video game (or at least not like a typical game)?
 
 Inspirations from other games:
 - constant stream of new and unique obstacles / distractions in Spooky's Jumpscare Mansion
@@ -62,6 +62,7 @@ Possible inspirations:
   - https://www.youtube.com/watch?v=BbjRCI2Nnos&list=PLRaJKXLUT-P7Yb1qNaSzDwbOLhq8bPRJ_
     - https://youtu.be/BbjRCI2Nnos (should find the moment where it shows it playing music badly)
 - skills and efficiency of this guy: https://www.youtube.com/watch?v=Oatl69iaS80
+- https://www.youtube.com/watch?v=TgASd18PT74
 
 Vibes to focus on:
 - old wood that has been sealed away for years
