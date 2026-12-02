@@ -1,5 +1,8 @@
 textures:
-- https://ambientcg.com
-- https://polyhaven.com/textures
-- https://www.cgbookcase.com
-- https://www.sharetextures.com
+https://ambientcg.com
+https://polyhaven.com/textures
+https://www.cgbookcase.com
+https://www.sharetextures.com
+
+temperature to sRGB:
+https://qilingtools.com/en/physics/blackbody

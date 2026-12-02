@@ -4,7 +4,7 @@
 [ext_resource type="Texture2D" uid="uid://ds8e8lox5kwyr" path="res://materials/wallpaper 1 normal.jpg" id="2_lnh3o"]
 
 [resource]
-albedo_color = Color(0.29895, 0.45, 0.2115, 1)
+albedo_color = Color(0.35209665, 0.53, 0.2491, 1)
 albedo_texture = ExtResource("1_kce3b")
 roughness = 0.7
 normal_enabled = true

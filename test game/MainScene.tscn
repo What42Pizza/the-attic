@@ -12,6 +12,7 @@
 [ext_resource type="Texture2D" uid="uid://ckelq6usitvgg" path="res://textures/crosshair.png" id="10_8xkvn"]
 [ext_resource type="Script" uid="uid://bfplg8linf11b" path="res://ui.gd" id="10_yvb8b"]
 [ext_resource type="Material" uid="uid://cvfci1g522w11" path="res://materials/old wood 3.tres" id="11_p5x2j"]
+[ext_resource type="Material" uid="uid://byop05x7jo3p7" path="res://materials/old ceiling 1.tres" id="13_3hf6u"]
 
 [sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_noarx"]
 sky_horizon_color = Color(0.66224277, 0.6717428, 0.6867428, 1)
@@ -23,23 +24,24 @@ sky_material = SubResource("ProceduralSkyMaterial_noarx")
 [sub_resource type="Environment" id="Environment_r3fl7"]
 background_mode = 2
 sky = SubResource("Sky_a0tk4")
+ambient_light_sky_contribution = 0.0
 ssr_enabled = true
 ssao_enabled = true
 ssao_radius = 0.45
 ssao_intensity = 5.0
 ssao_power = 0.89190525
 fog_enabled = true
-fog_light_color = Color(0.5879178, 0.61400723, 0.6438237, 1)
+fog_light_color = Color(0.8901961, 0.94509804, 1, 1)
+fog_light_energy = 0.3
 fog_sun_scatter = 0.08
 fog_depth_curve = 0.5743495
 fog_depth_begin = 0.0
 adjustment_enabled = true
-adjustment_brightness = 1.02
 adjustment_contrast = 1.01
-adjustment_saturation = 0.9
+adjustment_saturation = 0.93
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_p5x2j"]
-size = Vector3(100, 0.1, 100)
+size = Vector3(5, 0.1, 5)
 
 [sub_resource type="PlaneMesh" id="PlaneMesh_6q2b8"]
 material = ExtResource("1_torvr")
@@ -111,10 +113,22 @@ material = ExtResource("11_p5x2j")
 [sub_resource type="BoxShape3D" id="BoxShape3D_x5jkw"]
 size = Vector3(1, 0.1, 1.75)
 
+[sub_resource type="BoxMesh" id="BoxMesh_4mcbk"]
+material = ExtResource("13_3hf6u")
+
+[sub_resource type="PlaneMesh" id="PlaneMesh_mctxq"]
+material = ExtResource("13_3hf6u")
+size = Vector2(1, 1)
+
+[sub_resource type="BoxMesh" id="BoxMesh_nm5af"]
+material = ExtResource("3_p5x2j")
+size = Vector3(0.5, 0.8, 0.5)
+
 [node name="MainScene" type="Node3D" unique_id=134424644]
 
 [node name="DirectionalLight3D" type="DirectionalLight3D" parent="." unique_id=93549530]
 transform = Transform3D(-0.8660254, -0.43301278, 0.25, 0, 0.49999997, 0.86602545, -0.50000006, 0.75, -0.43301266, 0, 0, 0)
+visible = false
 shadow_enabled = true
 directional_shadow_mode = 1
 
@@ -148,106 +162,6 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.41, 0)
 
 [node name="Camera3D" type="Camera3D" parent="CharacterBody3D/Head" unique_id=1595192840]
 
-[node name="Wall Section A" type="StaticBody3D" parent="." unique_id=996525392]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.15, 1.3, -2.55)
-
-[node name="CollisionShape3D" type="CollisionShape3D" parent="Wall Section A" unique_id=1661232059]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -0.05)
-visible = false
-shape = SubResource("BoxShape3D_noarx")
-
-[node name="Trim Mesh" type="MeshInstance3D" parent="Wall Section A" unique_id=352359202]
-transform = Transform3D(5, 0, 0, 0, 0.1, 0, 0, 0, 0.01, 0, -0.27499998, 0)
-mesh = SubResource("BoxMesh_0lvd4")
-
-[node name="Lower Section" type="MeshInstance3D" parent="Wall Section A" unique_id=1582151935]
-transform = Transform3D(5, 0, 0, 0, -4.371139e-08, -1, 0, 1, -4.371139e-08, 0, -0.8, 0)
-mesh = SubResource("PlaneMesh_wc5p8")
-
-[node name="Upper Section" type="MeshInstance3D" parent="Wall Section A" unique_id=67192653]
-transform = Transform3D(5, 0, 0, 0, -4.371139e-08, -1.6, 0, 1, -6.9938224e-08, 0, 0.5, 0)
-mesh = SubResource("PlaneMesh_0lvd4")
-
-[node name="Well Section B" type="StaticBody3D" parent="." unique_id=874121675]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.65, 1.3, -2.55)
-
-[node name="CollisionShape3D" type="CollisionShape3D" parent="Well Section B" unique_id=1423285790]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -0.05)
-visible = false
-shape = SubResource("BoxShape3D_r3fl7")
-
-[node name="Lower Section" type="MeshInstance3D" parent="Well Section B" unique_id=1471402129]
-transform = Transform3D(5, 0, 0, 0, -4.371139e-08, -1, 0, 1, -4.371139e-08, 0, -0.8, 0)
-mesh = SubResource("PlaneMesh_wc5p8")
-
-[node name="Upper Section" type="MeshInstance3D" parent="Well Section B" unique_id=712674942]
-transform = Transform3D(5, 0, 0, 0, -4.371139e-08, -1.6, 0, 1, -6.9938224e-08, 0, 0.5, 0)
-mesh = SubResource("PlaneMesh_0lvd4")
-
-[node name="Trim Mesh" type="MeshInstance3D" parent="Well Section B" unique_id=1291628765]
-transform = Transform3D(5, 0, 0, 0, 0.1, 0, 0, 0, 0.01, 0, -0.27499998, 0)
-mesh = SubResource("BoxMesh_wc5p8")
-
-[node name="Door Section" type="Node3D" parent="." unique_id=998934718]
-transform = Transform3D(0.99999994, 0, 0, 0, 1, 0, 0, 0, 0.99999994, 0.75, 1, -2.55)
-
-[node name="Frame 1" type="MeshInstance3D" parent="Door Section" unique_id=1085351499]
-transform = Transform3D(-8.742276e-08, -0.09999999, 0, 2, -4.371139e-09, 0, 0, 0, 0.11999998, -0.44999996, 0, -0.049999952)
-mesh = SubResource("BoxMesh_tereu")
-
-[node name="Upper Wall" type="StaticBody3D" parent="Door Section" unique_id=5310509]
-transform = Transform3D(0.99999964, 0, 0, 0, 1, 0, 0, 0, 0.99999964, 5.9604645e-08, 1.3, 0)
-
-[node name="CollisionShape3D" type="CollisionShape3D" parent="Door Section/Upper Wall" unique_id=1477326510]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -0.05)
-visible = false
-shape = SubResource("BoxShape3D_wc5p8")
-
-[node name="MeshInstance3D" type="MeshInstance3D" parent="Door Section/Upper Wall" unique_id=682821066]
-transform = Transform3D(0.8, 0, 0, 0, -4.371139e-08, -0.6, 0, 1, -2.6226834e-08, 0, 0, 0)
-mesh = SubResource("PlaneMesh_0lvd4")
-
-[node name="Door" type="StaticBody3D" parent="Door Section" unique_id=1080194435]
-transform = Transform3D(0.9396921, 0, 0.34201992, 0, 1, 0, -0.34201992, 0, 0.9396921, 0.39999998, 0, 0)
-script = ExtResource("8_nm5af")
-
-[node name="CollisionShape3D" type="CollisionShape3D" parent="Door Section/Door" unique_id=1376574541]
-transform = Transform3D(0.99999994, 0, 0, 0, 1, 0, 0, 0, 0.99999994, -0.37500006, 0, -0.049999952)
-visible = false
-shape = SubResource("BoxShape3D_a202f")
-
-[node name="MeshInstance3D" type="MeshInstance3D" parent="Door Section/Door" unique_id=264752229]
-transform = Transform3D(-8.742276e-08, -0.7999999, 0, 2, -3.4969112e-08, 0, 0, 0, 0.07999999, -0.40000004, 0, -0.049999952)
-mesh = SubResource("BoxMesh_noarx")
-
-[node name="Frame 2" type="MeshInstance3D" parent="Door Section" unique_id=1953871750]
-transform = Transform3D(-8.742276e-08, -0.09999997, 0, 2, -4.371138e-09, 0, 0, 0, 0.11999997, 0.45000017, 0, -0.049999952)
-mesh = SubResource("BoxMesh_tereu")
-
-[node name="Frame 3" type="MeshInstance3D" parent="Door Section" unique_id=379784148]
-transform = Transform3D(0.9999998, 0, 0, 0, 0.1, 0, 0, 0, 0.119999975, 1.1920929e-07, 1.05, -0.049999952)
-mesh = SubResource("BoxMesh_4arys")
-
-[node name="Wall Section C" type="StaticBody3D" parent="." unique_id=412282992]
-transform = Transform3D(0.258819, 0, 0.96592575, 0, 1, 0, -0.96592575, 0, 0.258819, -4.45, 1.3, 2.425)
-
-[node name="CollisionShape3D" type="CollisionShape3D" parent="Wall Section C" unique_id=2093815355]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -0.05)
-visible = false
-shape = SubResource("BoxShape3D_noarx")
-
-[node name="Trim Mesh" type="MeshInstance3D" parent="Wall Section C" unique_id=409100941]
-transform = Transform3D(5, 0, 0, 0, 0.1, 0, 0, 0, 0.01, 0, -0.27499998, 0)
-mesh = SubResource("BoxMesh_jsk3o")
-
-[node name="Lower Section" type="MeshInstance3D" parent="Wall Section C" unique_id=571966891]
-transform = Transform3D(5, 0, 0, 0, -4.371139e-08, -1, 0, 1, -4.371139e-08, 0, -0.8, 0)
-mesh = SubResource("PlaneMesh_wc5p8")
-
-[node name="Upper Section" type="MeshInstance3D" parent="Wall Section C" unique_id=41886211]
-transform = Transform3D(5, 0, 0, 0, -4.371139e-08, -1.6, 0, 1, -6.9938224e-08, 0, 0.5, 0)
-mesh = SubResource("PlaneMesh_0lvd4")
-
 [node name="UI" type="CanvasLayer" parent="." unique_id=1462236085]
 script = ExtResource("10_yvb8b")
 
@@ -260,40 +174,279 @@ mouse_filter = 2
 
 [node name="Corsshair" type="TextureRect" parent="UI/Control" unique_id=247474602]
 layout_mode = 0
-offset_left = 939.0
-offset_top = 472.0
-offset_right = 943.0
-offset_bottom = 476.0
+offset_left = 953.0
+offset_top = 486.0
+offset_right = 957.0
+offset_bottom = 490.0
 texture = ExtResource("10_8xkvn")
 expand_mode = 1
 
-[node name="Steps" type="StaticBody3D" parent="." unique_id=1488605100]
+[node name="First Room" type="Node3D" parent="." unique_id=739080157]
+
+[node name="Wall Section A" type="StaticBody3D" parent="First Room" unique_id=996525392]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.15, 1.3, -2.55)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="First Room/Wall Section A" unique_id=1661232059]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -0.05)
+visible = false
+shape = SubResource("BoxShape3D_noarx")
+
+[node name="Trim Mesh" type="MeshInstance3D" parent="First Room/Wall Section A" unique_id=352359202]
+transform = Transform3D(5, 0, 0, 0, 0.1, 0, 0, 0, 0.01, 0, -0.27499998, 0)
+mesh = SubResource("BoxMesh_0lvd4")
+
+[node name="Lower Section" type="MeshInstance3D" parent="First Room/Wall Section A" unique_id=1582151935]
+transform = Transform3D(5, 0, 0, 0, -4.371139e-08, -1, 0, 1, -4.371139e-08, 0, -0.8, 0)
+mesh = SubResource("PlaneMesh_wc5p8")
+
+[node name="Upper Section" type="MeshInstance3D" parent="First Room/Wall Section A" unique_id=67192653]
+transform = Transform3D(5, 0, 0, 0, -4.371139e-08, -1.6, 0, 1, -6.9938224e-08, 0, 0.5, 0)
+mesh = SubResource("PlaneMesh_0lvd4")
+
+[node name="Well Section B" type="StaticBody3D" parent="First Room" unique_id=874121675]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.65, 1.3, -2.55)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="First Room/Well Section B" unique_id=1423285790]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -0.05)
+visible = false
+shape = SubResource("BoxShape3D_r3fl7")
+
+[node name="Lower Section" type="MeshInstance3D" parent="First Room/Well Section B" unique_id=1471402129]
+transform = Transform3D(5, 0, 0, 0, -4.371139e-08, -1, 0, 1, -4.371139e-08, 0, -0.8, 0)
+mesh = SubResource("PlaneMesh_wc5p8")
+
+[node name="Upper Section" type="MeshInstance3D" parent="First Room/Well Section B" unique_id=712674942]
+transform = Transform3D(5, 0, 0, 0, -4.371139e-08, -1.6, 0, 1, -6.9938224e-08, 0, 0.5, 0)
+mesh = SubResource("PlaneMesh_0lvd4")
+
+[node name="Trim Mesh" type="MeshInstance3D" parent="First Room/Well Section B" unique_id=1291628765]
+transform = Transform3D(5, 0, 0, 0, 0.1, 0, 0, 0, 0.01, 0, -0.27499998, 0)
+mesh = SubResource("BoxMesh_wc5p8")
+
+[node name="Door Section" type="Node3D" parent="First Room" unique_id=998934718]
+transform = Transform3D(0.99999994, 0, 0, 0, 1, 0, 0, 0, 0.99999994, 0.75, 1, -2.55)
+
+[node name="Frame 1" type="MeshInstance3D" parent="First Room/Door Section" unique_id=1085351499]
+transform = Transform3D(-8.742276e-08, -0.09999999, 0, 2, -4.371139e-09, 0, 0, 0, 0.11999998, -0.44999996, 0, -0.049999952)
+mesh = SubResource("BoxMesh_tereu")
+
+[node name="Upper Wall" type="StaticBody3D" parent="First Room/Door Section" unique_id=5310509]
+transform = Transform3D(0.99999964, 0, 0, 0, 1, 0, 0, 0, 0.99999964, 5.9604645e-08, 1.3, 0)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="First Room/Door Section/Upper Wall" unique_id=1477326510]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -0.05)
+visible = false
+shape = SubResource("BoxShape3D_wc5p8")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="First Room/Door Section/Upper Wall" unique_id=682821066]
+transform = Transform3D(0.8, 0, 0, 0, -4.371139e-08, -0.6, 0, 1, -2.6226834e-08, 0, 0, 0)
+mesh = SubResource("PlaneMesh_0lvd4")
+
+[node name="Door" type="StaticBody3D" parent="First Room/Door Section" unique_id=1080194435]
+transform = Transform3D(0.9396921, 0, 0.34201992, 0, 1, 0, -0.34201992, 0, 0.9396921, 0.39999998, 0, 0)
+script = ExtResource("8_nm5af")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="First Room/Door Section/Door" unique_id=1376574541]
+transform = Transform3D(0.99999994, 0, 0, 0, 1, 0, 0, 0, 0.99999994, -0.37500006, 0, -0.049999952)
+visible = false
+shape = SubResource("BoxShape3D_a202f")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="First Room/Door Section/Door" unique_id=264752229]
+transform = Transform3D(-8.742276e-08, -0.7999999, 0, 2, -3.4969112e-08, 0, 0, 0, 0.07999999, -0.40000004, 0, -0.049999952)
+mesh = SubResource("BoxMesh_noarx")
+
+[node name="Frame 2" type="MeshInstance3D" parent="First Room/Door Section" unique_id=1953871750]
+transform = Transform3D(-8.742276e-08, -0.09999997, 0, 2, -4.371138e-09, 0, 0, 0, 0.11999997, 0.45000017, 0, -0.049999952)
+mesh = SubResource("BoxMesh_tereu")
+
+[node name="Frame 3" type="MeshInstance3D" parent="First Room/Door Section" unique_id=379784148]
+transform = Transform3D(0.9999998, 0, 0, 0, 0.1, 0, 0, 0, 0.119999975, 1.1920929e-07, 1.05, -0.049999952)
+mesh = SubResource("BoxMesh_4arys")
+
+[node name="Wall Section C" type="StaticBody3D" parent="First Room" unique_id=412282992]
+transform = Transform3D(0.258819, 0, 0.96592575, 0, 1, 0, -0.96592575, 0, 0.258819, -4.45, 1.3, 2.425)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="First Room/Wall Section C" unique_id=2093815355]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -0.05)
+visible = false
+shape = SubResource("BoxShape3D_noarx")
+
+[node name="Trim Mesh" type="MeshInstance3D" parent="First Room/Wall Section C" unique_id=409100941]
+transform = Transform3D(5, 0, 0, 0, 0.1, 0, 0, 0, 0.01, 0, -0.27499998, 0)
+mesh = SubResource("BoxMesh_jsk3o")
+
+[node name="Lower Section" type="MeshInstance3D" parent="First Room/Wall Section C" unique_id=571966891]
+transform = Transform3D(5, 0, 0, 0, -4.371139e-08, -1, 0, 1, -4.371139e-08, 0, -0.8, 0)
+mesh = SubResource("PlaneMesh_wc5p8")
+
+[node name="Upper Section" type="MeshInstance3D" parent="First Room/Wall Section C" unique_id=41886211]
+transform = Transform3D(5, 0, 0, 0, -4.371139e-08, -1.6, 0, 1, -6.9938224e-08, 0, 0.5, 0)
+mesh = SubResource("PlaneMesh_0lvd4")
+
+[node name="Steps" type="StaticBody3D" parent="First Room" unique_id=1488605100]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.75, 0.225, -2.8000002)
 
-[node name="Step 2" type="MeshInstance3D" parent="Steps" unique_id=780608192]
-transform = Transform3D(1, 0, 0, 0, 0.05, 0, 0, 0, 0.25, 0, 0.20000002, -0.22499967)
-mesh = SubResource("BoxMesh_x5jkw")
-
-[node name="Step 3" type="MeshInstance3D" parent="Steps" unique_id=1118330628]
-transform = Transform3D(1, 0, 0, 0, 0.05, 0, 0, 0, 0.25, 0, 0.4, -0.45000005)
-mesh = SubResource("BoxMesh_x5jkw")
-
-[node name="Step 4" type="MeshInstance3D" parent="Steps" unique_id=857965664]
-transform = Transform3D(1, 0, 0, 0, 0.05, 0, 0, 0, 0.25, 0, 0.6, -0.6749997)
-mesh = SubResource("BoxMesh_x5jkw")
-
-[node name="Step 5" type="MeshInstance3D" parent="Steps" unique_id=774095518]
-transform = Transform3D(1, 0, 0, 0, 0.05, 0, 0, 0, 0.25, 0, 0.79999995, -0.9000001)
-mesh = SubResource("BoxMesh_x5jkw")
-
-[node name="Step 6" type="MeshInstance3D" parent="Steps" unique_id=1135188557]
-transform = Transform3D(1, 0, 0, 0, 0.05, 0, 0, 0, 0.25, 0, 1, -1.1249998)
-mesh = SubResource("BoxMesh_x5jkw")
-
-[node name="Step 1" type="MeshInstance3D" parent="Steps" unique_id=1592589218]
+[node name="Step 1" type="MeshInstance3D" parent="First Room/Steps" unique_id=1592589218]
 transform = Transform3D(1, 0, 0, 0, 0.05, 0, 0, 0, 0.25, 0, 0, 0)
 mesh = SubResource("BoxMesh_x5jkw")
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="Steps" unique_id=1355499315]
+[node name="Step 2" type="MeshInstance3D" parent="First Room/Steps" unique_id=780608192]
+transform = Transform3D(1, 0, 0, 0, 0.05, 0, 0, 0, 0.25, 0, 0.20000002, -0.22499967)
+mesh = SubResource("BoxMesh_x5jkw")
+
+[node name="Step 3" type="MeshInstance3D" parent="First Room/Steps" unique_id=1118330628]
+transform = Transform3D(1, 0, 0, 0, 0.05, 0, 0, 0, 0.25, 0, 0.4, -0.45000005)
+mesh = SubResource("BoxMesh_x5jkw")
+
+[node name="Step 4" type="MeshInstance3D" parent="First Room/Steps" unique_id=857965664]
+transform = Transform3D(1, 0, 0, 0, 0.05, 0, 0, 0, 0.25, 0, 0.6, -0.6749997)
+mesh = SubResource("BoxMesh_x5jkw")
+
+[node name="Step 5" type="MeshInstance3D" parent="First Room/Steps" unique_id=774095518]
+transform = Transform3D(1, 0, 0, 0, 0.05, 0, 0, 0, 0.25, 0, 0.79999995, -0.9000001)
+mesh = SubResource("BoxMesh_x5jkw")
+
+[node name="Step 6" type="MeshInstance3D" parent="First Room/Steps" unique_id=1135188557]
+transform = Transform3D(1, 0, 0, 0, 0.05, 0, 0, 0, 0.25, 0, 1, -1.1249998)
+mesh = SubResource("BoxMesh_x5jkw")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="First Room/Steps" unique_id=1355499315]
 transform = Transform3D(1, 0, 0, 0, 0.70710677, -0.70710677, 0, 0.70710677, 0.70710677, 0, 0.36516497, -0.46516466)
 shape = SubResource("BoxShape3D_x5jkw")
+
+[node name="Settings Room" type="Node3D" parent="." unique_id=1932495239]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 42.575, 0, 39.275)
+
+[node name="Wall Section 1" type="StaticBody3D" parent="Settings Room" unique_id=889641561]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.3, -2.5)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Settings Room/Wall Section 1" unique_id=780822338]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -0.05)
+visible = false
+shape = SubResource("BoxShape3D_noarx")
+
+[node name="Trim Mesh" type="MeshInstance3D" parent="Settings Room/Wall Section 1" unique_id=1217863963]
+transform = Transform3D(5, 0, 0, 0, 0.1, 0, 0, 0, 0.01, 0, -0.27499998, 0)
+mesh = SubResource("BoxMesh_0lvd4")
+
+[node name="Lower Section" type="MeshInstance3D" parent="Settings Room/Wall Section 1" unique_id=1286684843]
+transform = Transform3D(5, 0, 0, 0, -4.371139e-08, -1, 0, 1, -4.371139e-08, 0, -0.8, 0)
+mesh = SubResource("PlaneMesh_wc5p8")
+
+[node name="Upper Section" type="MeshInstance3D" parent="Settings Room/Wall Section 1" unique_id=2115509479]
+transform = Transform3D(5, 0, 0, 0, -4.371139e-08, -1.6, 0, 1, -6.9938224e-08, 0, 0.5, 0)
+mesh = SubResource("PlaneMesh_0lvd4")
+
+[node name="Upper Trim Mesh" type="MeshInstance3D" parent="Settings Room/Wall Section 1" unique_id=41456598]
+transform = Transform3D(4.9999995, -3.3940013e-09, 4.4682813e-11, 1.6970007e-07, 0.096592575, -0.0025881901, 2.2341453e-08, 0.025881901, 0.009659257, 0, 1.25, 0.025001526)
+mesh = SubResource("BoxMesh_4mcbk")
+
+[node name="Wall Section 2" type="StaticBody3D" parent="Settings Room" unique_id=767598088]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -2.5, 1.3, 0)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Settings Room/Wall Section 2" unique_id=753546710]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -0.05)
+visible = false
+shape = SubResource("BoxShape3D_noarx")
+
+[node name="Trim Mesh" type="MeshInstance3D" parent="Settings Room/Wall Section 2" unique_id=156080067]
+transform = Transform3D(5, 0, 0, 0, 0.1, 0, 0, 0, 0.01, 0, -0.27499998, 0)
+mesh = SubResource("BoxMesh_0lvd4")
+
+[node name="Lower Section" type="MeshInstance3D" parent="Settings Room/Wall Section 2" unique_id=2123692558]
+transform = Transform3D(5, 0, 0, 0, -4.371139e-08, -1, 0, 1, -4.371139e-08, 0, -0.8, 0)
+mesh = SubResource("PlaneMesh_wc5p8")
+
+[node name="Upper Section" type="MeshInstance3D" parent="Settings Room/Wall Section 2" unique_id=1320373289]
+transform = Transform3D(5, 0, 0, 0, -4.371139e-08, -1.6, 0, 1, -6.9938224e-08, 0, 0.5, 0)
+mesh = SubResource("PlaneMesh_0lvd4")
+
+[node name="Upper Trim Mesh" type="MeshInstance3D" parent="Settings Room/Wall Section 2" unique_id=164816742]
+transform = Transform3D(4.9999995, -3.3940013e-09, 4.4682813e-11, 1.6970007e-07, 0.096592575, -0.0025881901, 2.2341453e-08, 0.025881901, 0.009659257, 0, 1.25, 0.025001526)
+mesh = SubResource("BoxMesh_4mcbk")
+
+[node name="Wall Section 3" type="StaticBody3D" parent="Settings Room" unique_id=1791930610]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 0, 1.3, 2.5)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Settings Room/Wall Section 3" unique_id=471656777]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -0.05)
+visible = false
+shape = SubResource("BoxShape3D_noarx")
+
+[node name="Trim Mesh" type="MeshInstance3D" parent="Settings Room/Wall Section 3" unique_id=1727935920]
+transform = Transform3D(5, 0, 0, 0, 0.1, 0, 0, 0, 0.01, 0, -0.27499998, 0)
+mesh = SubResource("BoxMesh_0lvd4")
+
+[node name="Lower Section" type="MeshInstance3D" parent="Settings Room/Wall Section 3" unique_id=1582423708]
+transform = Transform3D(5, 0, 0, 0, -4.371139e-08, -1, 0, 1, -4.371139e-08, 0, -0.8, 0)
+mesh = SubResource("PlaneMesh_wc5p8")
+
+[node name="Upper Section" type="MeshInstance3D" parent="Settings Room/Wall Section 3" unique_id=870785627]
+transform = Transform3D(5, 0, 0, 0, -4.371139e-08, -1.6, 0, 1, -6.9938224e-08, 0, 0.5, 0)
+mesh = SubResource("PlaneMesh_0lvd4")
+
+[node name="Upper Trim Mesh" type="MeshInstance3D" parent="Settings Room/Wall Section 3" unique_id=1148306810]
+transform = Transform3D(4.9999995, -3.3940013e-09, 4.4682813e-11, 1.6970007e-07, 0.096592575, -0.0025881901, 2.2341453e-08, 0.025881901, 0.009659257, 0, 1.25, 0.025001526)
+mesh = SubResource("BoxMesh_4mcbk")
+
+[node name="Wall Section 4" type="StaticBody3D" parent="Settings Room" unique_id=1790421507]
+transform = Transform3D(1.3113416e-07, 0, -1, 0, 1, 0, 1, 0, 1.3113416e-07, 2.5, 1.3, 0)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Settings Room/Wall Section 4" unique_id=970228705]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -0.05)
+visible = false
+shape = SubResource("BoxShape3D_noarx")
+
+[node name="Mid Trim Mesh" type="MeshInstance3D" parent="Settings Room/Wall Section 4" unique_id=2101893491]
+transform = Transform3D(5, 0, 0, 0, 0.1, 0, 0, 0, 0.01, 0, -0.27499998, 0)
+mesh = SubResource("BoxMesh_0lvd4")
+
+[node name="Upper Trim Mesh" type="MeshInstance3D" parent="Settings Room/Wall Section 4" unique_id=1848362415]
+transform = Transform3D(4.9999995, -3.3940013e-09, 4.4682813e-11, 1.6970007e-07, 0.096592575, -0.0025881901, 2.2341453e-08, 0.025881901, 0.009659257, 0, 1.25, 0.025001526)
+mesh = SubResource("BoxMesh_4mcbk")
+
+[node name="Lower Section" type="MeshInstance3D" parent="Settings Room/Wall Section 4" unique_id=1172079333]
+transform = Transform3D(5, 0, 0, 0, -4.371139e-08, -1, 0, 1, -4.371139e-08, 0, -0.8, 0)
+mesh = SubResource("PlaneMesh_wc5p8")
+
+[node name="Upper Section" type="MeshInstance3D" parent="Settings Room/Wall Section 4" unique_id=1145332556]
+transform = Transform3D(5, 0, 0, 0, -4.371139e-08, -1.6, 0, 1, -6.9938224e-08, 0, 0.5, 0)
+mesh = SubResource("PlaneMesh_0lvd4")
+
+[node name="Ceiling" type="StaticBody3D" parent="Settings Room" unique_id=1274356467]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.6, 0)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Settings Room/Ceiling" unique_id=1220741185]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.05, 0)
+visible = false
+shape = SubResource("BoxShape3D_p5x2j")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Settings Room/Ceiling" unique_id=1432922732]
+transform = Transform3D(5, 0, 0, 0, -1, 4.371139e-07, 0, -8.742278e-08, -5, 0, 0, 0)
+mesh = SubResource("PlaneMesh_mctxq")
+
+[node name="Furniture" type="MeshInstance3D" parent="Settings Room" unique_id=1016840974]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.225, 0.395, -2.225)
+mesh = SubResource("BoxMesh_nm5af")
+
+[node name="Furniture Light" type="OmniLight3D" parent="Settings Room" unique_id=1080143257]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.2750015, 1.025, -2.2750015)
+light_color = Color(1, 0.93333334, 0.88235295, 1)
+light_energy = 1.5
+light_size = 0.01
+light_bake_mode = 1
+shadow_enabled = true
+omni_attenuation = 0.8
+
+[node name="Bounce Light" type="OmniLight3D" parent="Settings Room" unique_id=1061572285]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.3, 0)
+light_color = Color(1, 0.8901961, 0.76862746, 1)
+light_energy = 0.08
+light_size = 1.0
+light_bake_mode = 1
+omni_range = 10.0
+omni_attenuation = 0.0
+
+[node name="Camera3D" type="Camera3D" parent="Settings Room" unique_id=1620869886]
+transform = Transform3D(0.70710677, 0, -0.70710677, 0, 1, 0, 0.70710677, 0, 0.70710677, 0, 1.135, 0)
+current = true
