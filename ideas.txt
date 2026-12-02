@@ -1,5 +1,5 @@
 Pitch for game:
-You wake up one night and decide to enter the attic that has always been off-limits. The door to the attic can never close because the stairs past it protrude into the doorway. The house belonged to your grandad but has now passed down to your parents. At the top of the stairs is a large open space that looks like it could have been a fully-furnished room at some point, but is now stripped down to just wood and nails. You find a wooden panel that can be pried open, leading to more rooms / crawl spaces. Every room you enter looks like it should be the last, but it somehow always continues.
+You wake up one night and decide to enter the attic that has always been off-limits. The door to the attic can never close because the stairs past it protrude into the doorway. The house belonged to your granddad but has now passed down to your parents. At the top of the stairs is a large open space that looks like it could have been a fully-furnished room at some point, but is now stripped down to just wood and nails. You find a wooden panel that can be pried open, leading to more rooms / crawl spaces. Every room you enter looks like it should be the last, but it somehow always continues.
 
 Some areas are almost too narrow, other areas are unusually large, some areas have extremely old electronics (radios, etc), some have old furniture, some are rotting and unstable, some lead to rooms which were sealed off, some have hazardous materials (nails sticking out of beams, etc), some have unexplainable architecture (too many support beams in one place, etc), and so on.
 
@@ -44,14 +44,14 @@ One high-risk / high-reward detail is limitations of movement. I really like the
 
 Another high-risk / high-reward detail is uncertainty. Again, if done well it can increase tension, but if done poorly it can be more annoying/confusing than effective. Probably how this should be done is to make the path forward not very clear, but always obvious in retrospect (though that's a lot easier said than done). Another source of this should probably be not knowing what the dolls are capable of. I'm not sure whether this should deal with "uncertainty" or "confusion", maybe this paragraph should be split up?
 
-One thing that can easily annoy me is when you aren't sure what the tone / realistic-ness is supposed to be. I'm not saying that the tone should be completely homogenous, but it should be clear what the tone is and it should be obvious when the tone is meant to change.
+One thing that can easily annoy me is when you aren't sure what the tone / realistic-ness is supposed to be. I'm not saying that the tone should be completely homogeneous, but it should be clear what the tone is and it should be obvious when the tone is meant to change.
 
 On-screen menus should be avoided wherever possible. In fact, it's probably best to not even have an inventory system, and only allow players to carry one or two item at a time, one item per hand. Also I like the idea of closing your eyes being the transition to a pause menu. Also, probably left click should be pick up / use item, right click is use item / hand, and those (plus the mouse and wasd) are the only controls? Also pushing objects with right click could be a good mechanic to use, though it would need a good hidden tutorial for more advanced controls like that. Also the cursor should change to indicate what you can currently do? (e.g. the cursor should change to maybe just an image of what item you're holding if you can use that item with whatever you're looking at)
 
 I want the graphics to be as realistic as possible, but trying too hard to be photorealistic (going further than our skills allow) wouldn't be good, so we (whoever ends up working on this) should aim for as realistic as our current skills can do well. I don't want to go with retro/low-poly graphics, but there will probably be ways in which the graphics need to be modest. Maybe aim for graphics similar to Layers of Fear? Maybe what's important is that it doesn't look like a video game (or at least not like a typical game)?
 
 Inspirations from other games:
-- constant stream of new and unique obstacles / distractions in Spooky's Jumpscare Mansion
+- constant stream of new and unique obstacles / distractions in Spooky's JumpScare Mansion
 - off-putting nature of exploring old houses in dreams
 - graphics of Layers of Fear
 - exploration of INFRA

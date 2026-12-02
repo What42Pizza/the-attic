@@ -17,3 +17,4 @@ heightmap_min_layers = 8
 heightmap_max_layers = 16
 heightmap_texture = ExtResource("2_l8ic6")
 uv1_scale = Vector3(64, 64, 64)
+uv1_world_triplanar = true

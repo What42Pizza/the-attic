@@ -10,6 +10,8 @@
 [ext_resource type="Script" uid="uid://qd313whmjvo7" path="res://door.gd" id="8_nm5af"]
 [ext_resource type="Material" uid="uid://c70csjupv6t0d" path="res://materials/old wood 1.tres" id="9_x0cd2"]
 [ext_resource type="Texture2D" uid="uid://ckelq6usitvgg" path="res://textures/crosshair.png" id="10_8xkvn"]
+[ext_resource type="Script" uid="uid://bfplg8linf11b" path="res://ui.gd" id="10_yvb8b"]
+[ext_resource type="Material" uid="uid://cvfci1g522w11" path="res://materials/old wood 3.tres" id="11_p5x2j"]
 
 [sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_noarx"]
 sky_horizon_color = Color(0.66224277, 0.6717428, 0.6867428, 1)
@@ -36,7 +38,7 @@ adjustment_brightness = 1.02
 adjustment_contrast = 1.01
 adjustment_saturation = 0.9
 
-[sub_resource type="BoxShape3D" id="BoxShape3D_0lvd4"]
+[sub_resource type="BoxShape3D" id="BoxShape3D_p5x2j"]
 size = Vector3(100, 0.1, 100)
 
 [sub_resource type="PlaneMesh" id="PlaneMesh_6q2b8"]
@@ -64,9 +66,6 @@ size = Vector2(1, 1)
 [sub_resource type="PlaneMesh" id="PlaneMesh_0lvd4"]
 material = ExtResource("5_3hf6u")
 size = Vector2(1, 1)
-
-[sub_resource type="BoxShape3D" id="BoxShape3D_a0tk4"]
-size = Vector3(5, 2.5, 0.1)
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_r3fl7"]
 size = Vector3(5, 2.6, 0.1)
@@ -106,6 +105,12 @@ material = SubResource("StandardMaterial3D_jsk3o")
 [sub_resource type="BoxMesh" id="BoxMesh_jsk3o"]
 material = ExtResource("3_p5x2j")
 
+[sub_resource type="BoxMesh" id="BoxMesh_x5jkw"]
+material = ExtResource("11_p5x2j")
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_x5jkw"]
+size = Vector3(1, 0.1, 1.75)
+
 [node name="MainScene" type="Node3D" unique_id=134424644]
 
 [node name="DirectionalLight3D" type="DirectionalLight3D" parent="." unique_id=93549530]
@@ -121,14 +126,14 @@ environment = SubResource("Environment_r3fl7")
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Ground" unique_id=624351968]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.05, 0)
 visible = false
-shape = SubResource("BoxShape3D_0lvd4")
+shape = SubResource("BoxShape3D_p5x2j")
 
 [node name="MeshInstance3D" type="MeshInstance3D" parent="Ground" unique_id=1086387995]
 transform = Transform3D(100, 0, 0, 0, 1, 0, 0, 0, 100, 0, 0, 0)
 mesh = SubResource("PlaneMesh_6q2b8")
 
 [node name="CharacterBody3D" type="CharacterBody3D" parent="." unique_id=1579872026]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.0250001, 0.725, -1.65)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.2750001, 0.725, -0.825)
 script = ExtResource("2_8xkvn")
 
 [node name="MeshInstance3D" type="MeshInstance3D" parent="CharacterBody3D" unique_id=292265881]
@@ -161,17 +166,6 @@ mesh = SubResource("PlaneMesh_wc5p8")
 
 [node name="Upper Section" type="MeshInstance3D" parent="Wall Section A" unique_id=67192653]
 transform = Transform3D(5, 0, 0, 0, -4.371139e-08, -1.6, 0, 1, -6.9938224e-08, 0, 0.5, 0)
-mesh = SubResource("PlaneMesh_0lvd4")
-
-[node name="Desk Thing" type="StaticBody3D" parent="." unique_id=157777403]
-transform = Transform3D(1, 0, 0, 0, -4.371139e-08, 1, 0, -1, -4.371139e-08, 0.719, 0.76, -5.108)
-
-[node name="CollisionShape3D" type="CollisionShape3D" parent="Desk Thing" unique_id=312325254]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -0.05)
-shape = SubResource("BoxShape3D_a0tk4")
-
-[node name="MeshInstance3D" type="MeshInstance3D" parent="Desk Thing" unique_id=1266777404]
-transform = Transform3D(5, 0, 0, 0, -4.371139e-08, -2.5, 0, 1, -1.09278474e-07, 0, 0, 0)
 mesh = SubResource("PlaneMesh_0lvd4")
 
 [node name="Well Section B" type="StaticBody3D" parent="." unique_id=874121675]
@@ -255,19 +249,51 @@ transform = Transform3D(5, 0, 0, 0, -4.371139e-08, -1.6, 0, 1, -6.9938224e-08, 0
 mesh = SubResource("PlaneMesh_0lvd4")
 
 [node name="UI" type="CanvasLayer" parent="." unique_id=1462236085]
+script = ExtResource("10_yvb8b")
 
 [node name="Control" type="Control" parent="UI" unique_id=234694714]
 layout_mode = 3
 anchors_preset = 0
-offset_right = 1152.0
-offset_bottom = 648.0
+offset_right = 1910.0
+offset_bottom = 976.0
 mouse_filter = 2
 
 [node name="Corsshair" type="TextureRect" parent="UI/Control" unique_id=247474602]
 layout_mode = 0
-offset_left = 574.0
-offset_top = 322.0
-offset_right = 578.0
-offset_bottom = 326.0
+offset_left = 939.0
+offset_top = 472.0
+offset_right = 943.0
+offset_bottom = 476.0
 texture = ExtResource("10_8xkvn")
 expand_mode = 1
+
+[node name="Steps" type="StaticBody3D" parent="." unique_id=1488605100]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.75, 0.225, -2.8000002)
+
+[node name="Step 2" type="MeshInstance3D" parent="Steps" unique_id=780608192]
+transform = Transform3D(1, 0, 0, 0, 0.05, 0, 0, 0, 0.25, 0, 0.20000002, -0.22499967)
+mesh = SubResource("BoxMesh_x5jkw")
+
+[node name="Step 3" type="MeshInstance3D" parent="Steps" unique_id=1118330628]
+transform = Transform3D(1, 0, 0, 0, 0.05, 0, 0, 0, 0.25, 0, 0.4, -0.45000005)
+mesh = SubResource("BoxMesh_x5jkw")
+
+[node name="Step 4" type="MeshInstance3D" parent="Steps" unique_id=857965664]
+transform = Transform3D(1, 0, 0, 0, 0.05, 0, 0, 0, 0.25, 0, 0.6, -0.6749997)
+mesh = SubResource("BoxMesh_x5jkw")
+
+[node name="Step 5" type="MeshInstance3D" parent="Steps" unique_id=774095518]
+transform = Transform3D(1, 0, 0, 0, 0.05, 0, 0, 0, 0.25, 0, 0.79999995, -0.9000001)
+mesh = SubResource("BoxMesh_x5jkw")
+
+[node name="Step 6" type="MeshInstance3D" parent="Steps" unique_id=1135188557]
+transform = Transform3D(1, 0, 0, 0, 0.05, 0, 0, 0, 0.25, 0, 1, -1.1249998)
+mesh = SubResource("BoxMesh_x5jkw")
+
+[node name="Step 1" type="MeshInstance3D" parent="Steps" unique_id=1592589218]
+transform = Transform3D(1, 0, 0, 0, 0.05, 0, 0, 0, 0.25, 0, 0, 0)
+mesh = SubResource("BoxMesh_x5jkw")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Steps" unique_id=1355499315]
+transform = Transform3D(1, 0, 0, 0, 0.70710677, -0.70710677, 0, 0.70710677, 0.70710677, 0, 0.36516497, -0.46516466)
+shape = SubResource("BoxShape3D_x5jkw")

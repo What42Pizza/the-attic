@@ -1,0 +1,16 @@
+[gd_resource type="StandardMaterial3D" format=3 uid="uid://cvfci1g522w11"]
+
+[ext_resource type="Texture2D" uid="uid://b3lfe5vddk5hl" path="res://materials/old wood 3 Color.png" id="1_xlolg"]
+[ext_resource type="Texture2D" uid="uid://dy0sd3urqs5ib" path="res://materials/old wood 3 Displacement.png" id="2_xeeb5"]
+[ext_resource type="Texture2D" uid="uid://dg35r38c85ev8" path="res://materials/old wood 3 NormalGL.png" id="3_7gwl2"]
+
+[resource]
+albedo_color = Color(0.70005995, 0.71, 0.41180003, 1)
+albedo_texture = ExtResource("1_xlolg")
+normal_enabled = true
+normal_texture = ExtResource("3_7gwl2")
+heightmap_enabled = true
+heightmap_deep_parallax = true
+heightmap_min_layers = 8
+heightmap_max_layers = 32
+heightmap_texture = ExtResource("2_xeeb5")
